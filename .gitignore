@@ -9,3 +9,5 @@ htmlcov
 .coverage
 *.db
 .env
+.env.example
+git.config
