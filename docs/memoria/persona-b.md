@@ -10,11 +10,13 @@ Me ha tocado la parte de Docker y los dos primeros pipelines. Antes de empezar r
 
 Lo probé en mi ordenador: construí la imagen, arranqué el contenedor y creé un estudiante de prueba desde `/docs`. Después borré el contenedor, lo volví a crear y el estudiante seguía ahí, gracias al volumen.
 
-**Pipeline de integración (`pull-request.yml`).** Se ejecuta con cada PR hacia `main`. Pasa ruff y los tests y, si todo va bien, comprueba que la imagen se puede construir. No la publica, porque ese código todavía no está aprobado.
+**Pipeline de integración (`pull-request.yml`).** Se ejecuta con cada PR hacia `main`. Pasa los tests, deja el resultado y la cobertura en un comentario de la propia PR y comprueba que la imagen se puede construir. No la publica, porque ese código todavía no está aprobado.
 
-**Pipeline de construcción (`main.yml`).** Se ejecuta cuando se fusiona algo en `main`. Vuelve a pasar los tests y publica la imagen en Docker Hub con tres etiquetas: `latest`, el SHA del commit, para saber de dónde salió, y la versión.
+**Pipeline de construcción (`main.yml`).** Se ejecuta cuando se fusiona algo en `main`. Vuelve a pasar los tests y publica la imagen en Docker Hub con tres etiquetas: `latest`, el SHA del commit, para saber de dónde salió, y la versión. Si llega un cambio nuevo mientras se está ejecutando, cancela el anterior y se queda con el último.
 
-**Secretos.** He creado el repositorio en Docker Hub y un token con caducidad. En GitHub están guardados como `DOCKERHUB_USERNAME` y `DOCKERHUB_TOKEN`, así no aparecen en el código, que es público.
+Los dos siguen el ejemplo que nos pasaron para el ejercicio, adaptado a nuestro proyecto.
+
+**Variables y secretos.** He creado el repositorio en Docker Hub y un token con caducidad. El usuario y el nombre del repositorio están en GitHub como variables (`DOCKERHUB_USERNAME` y `DOCKERHUB_REPO`), porque no son datos sensibles. El token sí lo es, así que está guardado como secreto (`DOCKERHUB_TOKEN`).
 
 ## PRs realizados
 
@@ -26,5 +28,7 @@ Lo probé en mi ordenador: construí la imagen, arranqué el contenedor y creé 
 
 - **Mi rama no tenía el código de la API.** Tenía que crearla desde `main`, pero ahí todavía no estaba la API y sin ella no se podía construir la imagen. Lo que hice fue probar el Dockerfile sobre la rama donde sí estaba el código y, cuando funcionó, pasar solo mis tres archivos a `feature/docker`.
 - **Tuve que configurar mi cuenta de Git.** Antes del primer commit quise asegurarme de que saliera con mi usuario de GitHub. Lo configuré solo para este proyecto, con el correo privado que da GitHub para no dejar el mío visible en un repo público.
+- **El `.dockerignore` no ignoraba todo lo que yo creía.** Había puesto `__pycache__` y `*.db`, pero así solo se aplica a la carpeta raíz. Gabriel lo vio al revisar mi PR y lo corregí con `**/__pycache__` y `**/*.db`.
 - **Me lie al crear el archivo del pipeline.** Pegué la ruta `.github/workflows/pull-request.yml` en la terminal como si fuera un comando y me dio error. Al final creé primero la carpeta y luego el archivo con `New-Item`.
-- **Me equivoqué en el pipeline de construcción.** Había puesto `push: false`, con lo que la imagen no se habría publicado, y el archivo de la versión y el nombre del secreto del token tampoco estaban bien. Lo vi al repasarlo y lo corregí antes de hacer el commit.
+- **Me equivoqué en la primera versión del pipeline de construcción.** Había puesto `push: false`, con lo que la imagen no se habría publicado, y el archivo de la versión y el nombre del secreto del token tampoco estaban bien. Lo vi al repasarlo y lo corregí antes de hacer el commit.
+- **La cobertura apuntaba a una carpeta que no tenemos.** Al adaptar el ejemplo vi que se medía sobre `model`, pero nuestro código está en `app`. Con esa ruta los tests pasaban igual, pero no salía el porcentaje de cobertura, así que la cambié.
