@@ -2,9 +2,9 @@
 .github
 .venv
 venv
-__pycache__
+**/__pycache__
 tests
 docs
-*.db
+**/*.db
 .env
 *.md
