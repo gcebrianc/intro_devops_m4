@@ -1,11 +1,11 @@
 """API de estudiantes apuntados al máster: /health + CRUD de estudiantes."""
 
+import asyncio
 import logging
 import sys
 import time
 from contextlib import asynccontextmanager
 from typing import Annotated
-import asyncio
 
 from fastapi import Depends, FastAPI, HTTPException, Path, Request, Response, status
 from fastapi.exception_handlers import request_validation_exception_handler
