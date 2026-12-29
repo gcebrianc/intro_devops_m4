@@ -1,0 +1,69 @@
+name: Test del codigo y despliegue Docker
+
+on:
+  push:
+    branches:
+    - main
+
+concurrency:
+  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+
+  test:
+    name: Run tests
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v7 
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12' 
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest -v
+
+  build:
+    name: Build and push image
+    runs-on: ubuntu-latest
+    needs: test
+    environment: env
+
+    steps:
+
+    - name: Checkout
+      uses: actions/checkout@v7 
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v4
+
+    - name: Login to Docker Hub
+      uses: docker/login-action@v4
+      with:
+        username: ${{ vars.DOCKERHUB_USERNAME }}
+        password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+    - name: Read version
+      id: version
+      run: echo "number=$(cat VERSION)" >> "$GITHUB_OUTPUT"
+
+    - name: Build and push
+      uses: docker/build-push-action@v7
+      with:
+        context: .
+        file: ./Dockerfile
+        push: true
+        tags: |
+          ${{vars.DOCKERHUB_USERNAME}}/${{vars.DOCKERHUB_REPO}}:latest
+          ${{vars.DOCKERHUB_USERNAME}}/${{vars.DOCKERHUB_REPO}}:${{github.sha}}
+          ${{vars.DOCKERHUB_USERNAME}}/${{vars.DOCKERHUB_REPO}}:${{steps.version.outputs.number}}
