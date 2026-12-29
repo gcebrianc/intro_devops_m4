@@ -35,7 +35,7 @@ def marc() -> dict:
     return {
         "nombre": "Marc",
         "apellidos": "Nebot Ortega",
-        "email": "marcneor@gmail.com",
+        "email": "marc@example.com",
         "edad": 25,
         "estudios_previos": "Grado en Ingeniería Informática",
         "master": "Máster en DevOps",

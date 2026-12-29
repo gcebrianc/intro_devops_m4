@@ -20,7 +20,7 @@ def test_obtener_estudiante(client, marc):
     estudiante_id = client.post("/estudiantes", json=marc).json()["id"]
     response = client.get(f"/estudiantes/{estudiante_id}")
     assert response.status_code == 200
-    assert response.json()["email"] == "marcneor@gmail.com"
+    assert response.json()["email"] == "marc@example.com"
 
 
 def test_marcar_titulado(client, marc):
