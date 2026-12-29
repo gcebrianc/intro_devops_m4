@@ -35,12 +35,11 @@ No descarga el código ni ejecuta tests, porque de eso se encargan los pipelines
 | PR | Rama | Descripción |
 |----|------|-------------|
 | #4 | `feature/Azure_persona_C` | Pipeline de despliegue manual en Azure |
-| _(rellenar)_ | `docs/readme` | README del proyecto |
-| _(rellenar)_ | `docs/memoria-c` | Mi parte de la memoria |
+| #8 | `docs/readme` | README del proyecto y mi parte de la memoria |
 
 ## Problemas encontrados
 
-- **Error 403 al hacer push.** Windows usaba mi cuenta de GitHub del trabajo, que no tiene acceso a este repositorio. Lo resolví indicando mi usuario personal en la dirección del remoto.
+
 - **La variable de la versión tenía otro nombre.** El pipeline de clase usa `VERSION`, pero nuestra API lee `APP_VERSION`. El despliegue habría salido en verde sin aplicar el valor.
 - **El usuario de Docker Hub estaba solo como secret.** El pipeline lo lee como variable, así que habría llegado vacío. Se creó también como variable.
 - **Faltaba el grupo de recursos.** No estaba entre los datos iniciales, así que se lo pedí al profesor.
