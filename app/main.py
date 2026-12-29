@@ -5,6 +5,7 @@ import sys
 import time
 from contextlib import asynccontextmanager
 from typing import Annotated
+import asyncio
 
 from fastapi import Depends, FastAPI, HTTPException, Path, Request, Response, status
 from fastapi.exception_handlers import request_validation_exception_handler
@@ -35,7 +36,7 @@ async def lifespan(app: FastAPI):
             break
         except OperationalError:
             logger.warning(f"Base de datos no disponible, reintento {intento}/10")
-            time.sleep(3)
+            await asyncio.sleep(3)
     else:
         logger.error("No se pudo conectar con la base de datos")
         sys.exit(1)
