@@ -18,11 +18,23 @@ Los dos siguen el ejemplo que nos pasaron para el ejercicio, adaptado a nuestro 
 
 **Variables y secretos.** He creado el repositorio en Docker Hub y un token con caducidad. El usuario y el nombre del repositorio están en GitHub como variables (`DOCKERHUB_USERNAME` y `DOCKERHUB_REPO`), porque no son datos sensibles. El token sí lo es, así que está guardado como secreto (`DOCKERHUB_TOKEN`).
 
+**Revisiones.** He revisado y aprobado la PR #2 de Marc, después de que corrigiera lo que le comenté, y la #4 de Gabriel, donde comprobé que el nombre de la imagen y la ruta de la base de datos coincidían con lo mío.
+
+## Resultado
+
+Los dos pipelines han salido en verde. El de integración pasa los 6 tests, con un 89 % de cobertura, y construye la imagen. El de construcción se ejecutó al fusionar la PR #6 y publicó la imagen con sus tres etiquetas:
+
+- **Imagen:** `maquiferro07/estudiantes-api`
+- **Enlace:** https://hub.docker.com/r/maquiferro07/estudiantes-api
+
 ## PRs realizados
 
 | PR | Rama | Descripción |
 |----|------|-------------|
 | #3 | `feature/docker` | Dockerfile, .dockerignore y versión de la imagen |
+| #5 | `feature/pipeline-integracion` | Pipeline de integración: tests, cobertura y construcción de la imagen |
+| #6 | `feature/pipeline-construccion` | Pipeline de construcción: publica la imagen en Docker Hub |
+| #7 | `docs/memoria-b` | Memoria de la Persona B |
 
 ## Problemas encontrados
 
