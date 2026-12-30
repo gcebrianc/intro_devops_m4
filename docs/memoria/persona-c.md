@@ -30,12 +30,20 @@ No descarga el código ni ejecuta tests, porque de eso se encargan los pipelines
 - **PR #6 (pipeline de construcción):** comprobé que la imagen que publica es la misma que descarga mi despliegue.
 - **PR #7 (memoria de Alejandra):** la leí para que su parte y la mía contaran lo mismo.
 
+### Resultado
+
+El pipeline ha salido en verde y ha actualizado el Container App `ca-devops-grupo-5` con nuestra imagen. El primer intento falló por un permiso que faltaba en Azure. Se resolvió con el profesor, sin cambiar el código del pipeline.
+
+Como la aplicación está apagada hasta la corrección, no hemos podido comprobar `/health` en Azure. Lo que sí probé fue la imagen construida en local, donde responde bien.
+
 ## PRs realizados
 
 | PR | Rama | Descripción |
 |----|------|-------------|
 | #4 | `feature/Azure_persona_C` | Pipeline de despliegue manual en Azure |
 | #8 | `docs/readme` | README del proyecto y mi parte de la memoria |
+| #11 | `docs/problemas` | Problemas encontrados por el equipo |
+| #12 | `docs/memoria-final` | Memoria final del grupo |
 
 ## Problemas encontrados
 
@@ -43,3 +51,4 @@ No descarga el código ni ejecuta tests, porque de eso se encargan los pipelines
 - **La variable de la versión tenía otro nombre.** El pipeline de clase usa `VERSION`, pero nuestra API lee `APP_VERSION`. El despliegue habría salido en verde sin aplicar el valor.
 - **El usuario de Docker Hub estaba solo como secret.** El pipeline lo lee como variable, así que habría llegado vacío. Se creó también como variable.
 - **Faltaba el grupo de recursos.** No estaba entre los datos iniciales, así que se lo pedí al profesor.
+- **El primer despliegue falló por un permiso de Azure.** El login funcionaba, pero la credencial no tenía permiso sobre el entorno compartido (`managedEnvironments/join/action`). Leí el error, vi que no era del pipeline y avisé al profesor. Después volví a lanzarlo y salió en verde.
