@@ -1,6 +1,6 @@
 # Memoria: Persona C
 
-**Nombre y apellidos:** Gabriel Cebrián
+**Nombre y apellidos:** Gabriel Cebrián Chaustre
 
 ## Qué he hecho
 
@@ -9,7 +9,7 @@ Me he encargado del despliegue en Azure y de la configuración del repositorio.
 ### Configuración del repositorio
 
 - El repositorio está en mi cuenta de GitHub. Protegí la rama `main` con un ruleset: todos los cambios entran por pull request y con la aprobación de un compañero.
-- Creé las dos variables de Azure que usa el despliegue: `AZURE_RESOURCE_GROUP` y `AZURE_CONTAINER_APP_NAME`. Los secrets los creó Alejandra.
+- Creé las dos variables de Azure que usa el despliegue: `AZURE_RESOURCE_GROUP` y `AZURE_CONTAINER_APP_NAME`. Los cuatro secrets de Azure los creó Marc y los de Docker Hub, Alejandra.
 - El criterio para separar unos de otras fue sencillo: si un dato permite entrar en un servicio, es un secret; si solo es un nombre, es una variable.
 
 ### Pipeline 3: despliegue (`deploy.yml`)

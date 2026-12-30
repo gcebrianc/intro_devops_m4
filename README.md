@@ -10,7 +10,7 @@ Es una API sencilla para gestionar los estudiantes apuntados a un máster. Lo im
 |---|---|
 | Marc Nebot Ortega | API y tests |
 | María Alejandra Quintero Ferro | Docker y pipelines de integración y construcción |
-| Gabriel Cebrián | Pipeline de despliegue en Azure, README y memoria |
+| Gabriel Cebrián Chaustre | Pipeline de despliegue en Azure, README y memoria |
 
 ## Cómo funciona
 
