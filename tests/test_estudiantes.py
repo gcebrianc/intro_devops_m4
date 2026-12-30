@@ -1,3 +1,6 @@
+import pytest
+
+
 def test_crear_estudiante(client, marc):
     response = client.post("/estudiantes", json=marc)
     assert response.status_code == 201
@@ -35,3 +38,27 @@ def test_eliminar_estudiante(client, marc):
     response = client.delete(f"/estudiantes/{estudiante_id}")
     assert response.status_code == 204
     assert client.get(f"/estudiantes/{estudiante_id}").status_code == 404
+
+
+def test_email_repetido(client, marc, lucia):
+    client.post("/estudiantes", json=marc)
+    duplicado = {**lucia, "email": marc["email"]}
+    response = client.post("/estudiantes", json=duplicado)
+    assert response.status_code == 409
+    assert response.json() == {"detail": "Email ya utilizado"}
+    assert len(client.get("/estudiantes").json()) == 1
+
+
+@pytest.mark.parametrize(
+    "cambios",
+    [
+        {"email": "no-es-un-email"},
+        {"edad": 17},
+        {"nombre": "X"},
+        {"master": ""},
+    ],
+)
+def test_datos_invalidos(client, marc, cambios):
+    response = client.post("/estudiantes", json={**marc, **cambios})
+    assert response.status_code == 422
+    assert client.get("/estudiantes").json() == []
